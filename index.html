@@ -15,282 +15,337 @@
             scroll-behavior: smooth;
         }
 
-        body {
-            background: linear-gradient(135deg, #e0f0ff 0%, #b8d4f0 30%, #9ac0e0 70%, #c5e0f5 100%);
-            font-family: 'Book Antiqua', 'Georgia', serif;
-            color: #1a2c3e;
-            line-height: 1.5;
-            padding: 2rem 1rem;
-            position: relative;
-            min-height: 100vh;
+        /* СВЕТЛАЯ ТЕМА (по умолчанию) */
+        :root {
+            --bg-color: linear-gradient(135deg, #e0f0ff 0%, #b8d4f0 50%, #9ac0e0 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-solid: rgba(255, 255, 255, 0.85);
+            --text-color: #1a2c3e;
+            --heading-color: #1a4a6e;
+            --border-color: rgba(70, 130, 180, 0.3);
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --nav-text: #1a4a6e;
+            --stat-bg: rgba(44, 124, 182, 0.12);
+            --quiz-bg: rgba(44, 124, 182, 0.08);
+            --footer-color: #4f7c9c;
+            --btn-bg: #2c7cb6;
+            --btn-hover: #1f6390;
         }
 
-        /* Лёгкий узор поверх градиента */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            background-image: 
-                repeating-linear-gradient(45deg, rgba(30, 80, 120, 0.08) 0px, rgba(30, 80, 120, 0.08) 2px, transparent 2px, transparent 12px),
-                repeating-linear-gradient(135deg, rgba(50, 100, 140, 0.05) 0px, rgba(50, 100, 140, 0.05) 1px, transparent 1px, transparent 16px);
-            z-index: 0;
+        /* ТЁМНАЯ ТЕМА */
+        body.dark {
+            --bg-color: linear-gradient(145deg, #030613 0%, #0a1a2f 50%, #123456 100%);
+            --card-bg: rgba(15, 25, 45, 0.5);
+            --card-solid: rgba(8, 18, 38, 0.7);
+            --text-color: #eef5ff;
+            --heading-color: #cae2ff;
+            --border-color: rgba(45, 125, 200, 0.4);
+            --nav-bg: rgba(20, 35, 65, 0.7);
+            --nav-text: #cae9ff;
+            --stat-bg: rgba(0, 30, 60, 0.7);
+            --quiz-bg: rgba(0, 0, 0, 0.3);
+            --footer-color: #7c96bb;
+            --btn-bg: #1f4b7a;
+            --btn-hover: #2e6a9e;
+        }
+
+        body {
+            background: var(--bg-color);
+            font-family: 'Book Antiqua', 'Georgia', serif;
+            color: var(--text-color);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .container {
             max-width: 1300px;
             margin: 0 auto;
-            position: relative;
-            z-index: 2;
         }
 
+        /* КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--btn-bg);
+            border: none;
+            border-radius: 3rem;
+            padding: 0.8rem 1.5rem;
+            font-family: 'Book Antiqua', serif;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            background: var(--btn-hover);
+        }
+
+        /* СТЕКЛЯННЫЕ КАРТОЧКИ */
         .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
             border-radius: 2rem;
-            border: 1px solid rgba(70, 130, 180, 0.3);
-            box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease, box-shadow 0.4s ease;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 35px -12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .glass-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
-            border-color: rgba(50, 100, 150, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.2);
         }
 
+        /* НАВИГАЦИЯ */
         .nav-icons {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1.8rem;
+            gap: 1.5rem;
             margin-bottom: 3rem;
         }
         .nav-item {
-            background: rgba(255, 255, 255, 0.85);
+            background: var(--nav-bg);
             backdrop-filter: blur(8px);
             border-radius: 3rem;
-            padding: 0.7rem 1.8rem;
+            padding: 0.7rem 1.5rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: 0.5rem;
             font-weight: bold;
             font-family: 'Bookman Old Style', 'Book Antiqua', serif;
-            font-size: 1.1rem;
-            color: #1a4a6e;
+            font-size: 1rem;
+            color: var(--nav-text);
             text-decoration: none;
-            transition: 0.25s ease;
-            border: 1px solid rgba(70, 130, 180, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
             cursor: pointer;
         }
         .nav-item:hover {
-            background: #ffffff;
-            color: #0f3b57;
-            border-color: #3a7ca5;
-            transform: scale(1.02);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        .nav-icon {
-            font-size: 1.4rem;
+            background: var(--btn-bg);
+            color: white;
+            transform: translateY(-2px);
         }
 
+        /* ЗАГОЛОВКИ */
         h1 {
             font-family: 'Bookman Old Style', 'Book Antiqua', serif;
             font-weight: bold;
             font-size: 2.5rem;
             text-align: center;
             margin-bottom: 0.75rem;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #1a5f8a, #0d3b55);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--heading-color);
         }
         .sub {
             text-align: center;
-            font-size: 1.1rem;
-            margin-bottom: 2.5rem;
-            color: #2c577a;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            color: var(--heading-color);
+            opacity: 0.8;
         }
-
         h2 {
             font-family: 'Bookman Old Style', 'Book Antiqua', serif;
             font-weight: bold;
-            font-size: 1.9rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
             border-left: 5px solid #2c7cb6;
             padding-left: 1rem;
-            background: linear-gradient(90deg, rgba(44, 124, 182, 0.15), transparent);
-            border-radius: 0 1rem 1rem 0;
-            color: #1a4a6e;
+            color: var(--heading-color);
         }
-
         h3 {
             font-family: 'Bookman Old Style', 'Book Antiqua', serif;
             font-weight: bold;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             margin: 0.8rem 0 0.5rem;
-            color: #1f6390;
+            color: var(--heading-color);
         }
 
+        /* СЕТКИ */
         .grid-3 {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.8rem;
-            margin: 2rem 0;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
         }
         .card-gen {
             flex: 1;
             min-width: 250px;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 2rem;
-            padding: 1.5rem;
-            transition: all 0.2s;
-            border: 1px solid rgba(70, 130, 180, 0.3);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            background: var(--card-solid);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
         }
         .card-gen:hover {
-            background: rgba(255, 255, 255, 0.96);
-            border-color: #7fb4d4;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.15);
         }
 
+        /* СПИСКИ */
         .risk-list, .advice-list, .checklist-list {
             padding-left: 1.2rem;
         }
         .risk-list li, .advice-list li, .checklist-list li {
-            margin: 0.7rem 0;
-            color: #1e3b4f;
+            margin: 0.5rem 0;
         }
-        .risk-list li {
-            list-style-type: '⚠️ ';
-        }
-        .advice-list li {
-            list-style-type: '🔹 ';
-        }
-        .checklist-list li {
-            list-style-type: '✅ ';
-        }
-
-        hr {
-            margin: 2rem 0;
-            border: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #7fb0cc, #b8d4f0, #7fb0cc, transparent);
-        }
+        .risk-list li { list-style-type: '⚠️ '; }
+        .advice-list li { list-style-type: '🔹 '; }
+        .checklist-list li { list-style-type: '✅ '; }
 
         .stat-badge {
-            background: rgba(44, 124, 182, 0.12);
-            border-radius: 1.5rem;
-            padding: 1rem 1.5rem;
+            background: var(--stat-bg);
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
             margin-top: 1rem;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             border-left: 4px solid #2c7cb6;
-            color: #1e4a6a;
         }
 
         .double-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.8rem;
+            gap: 1.5rem;
             margin: 1.5rem 0;
         }
         .double-grid > div {
             flex: 1;
-            min-width: 280px;
+            min-width: 260px;
         }
 
+        /* ТЕСТ */
+        .quiz-section {
+            margin: 2rem 0;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-toggle-btn {
+            background: var(--btn-bg);
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .quiz-toggle-btn:hover {
+            transform: scale(1.02);
+            background: var(--btn-hover);
+        }
+        .quiz-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease-out;
+        }
+        .quiz-container.open {
+            max-height: 3000px;
+            transition: max-height 0.8s ease-in;
+        }
         .test-section {
-            margin: 3rem 0 1.5rem;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.92);
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            margin: 1rem 0;
         }
         .quiz-question {
-            margin: 1.5rem 0;
-            background: rgba(44, 124, 182, 0.08);
-            padding: 1rem 1.5rem;
-            border-radius: 1.5rem;
-            border: 1px solid rgba(44, 124, 182, 0.2);
+            margin: 1.2rem 0;
+            background: var(--quiz-bg);
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
         }
         .quiz-question p {
             font-weight: bold;
-            margin-bottom: 0.7rem;
-            color: #1a4a6e;
+            margin-bottom: 0.5rem;
         }
-        label {
+        .quiz-question label {
             display: block;
-            margin: 0.5rem 0;
+            margin: 0.4rem 0;
             cursor: pointer;
-            color: #1e3b4f;
         }
-        button {
-            background: #2c7cb6;
+        .quiz-question input {
+            margin-right: 0.5rem;
+        }
+        .quiz-progress {
+            margin: 0.5rem 0;
+            font-size: 0.85rem;
+            text-align: right;
+        }
+        .btn-check {
+            background: var(--btn-bg);
             border: none;
             font-family: 'Book Antiqua', serif;
             font-size: 1.1rem;
-            padding: 0.8rem 2rem;
-            border-radius: 3rem;
+            padding: 0.7rem 2rem;
+            border-radius: 2rem;
             color: white;
             font-weight: bold;
             cursor: pointer;
             transition: 0.2s;
+            width: 100%;
             margin-top: 1rem;
         }
-        button:hover {
-            background: #1f6390;
-            transform: scale(1.02);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        .btn-check:hover {
+            background: var(--btn-hover);
+            transform: scale(1.01);
         }
         .result {
-            margin-top: 1.8rem;
-            font-size: 1.2rem;
-            background: rgba(44, 124, 182, 0.15);
-            padding: 1rem;
-            border-radius: 2rem;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            background: var(--stat-bg);
+            padding: 0.8rem;
+            border-radius: 1rem;
             text-align: center;
-            color: #1a4a6e;
         }
-        footer {
+
+        /* ФУТЕР С ПОДПИСЬЮ ПРОЕКТА */
+        .project-footer {
             text-align: center;
-            margin-top: 3rem;
+            margin-top: 2.5rem;
+            padding: 1.5rem 1rem;
             font-size: 0.85rem;
-            color: #4f7c9c;
+            color: var(--footer-color);
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 1rem;
         }
 
         @media (max-width: 760px) {
-            body {
-                padding: 1rem;
-            }
-            h1 {
-                font-size: 1.8rem;
-            }
-            h2 {
-                font-size: 1.5rem;
-            }
-            .nav-item {
-                padding: 0.4rem 1.2rem;
-                font-size: 0.9rem;
-            }
-            .card-gen {
-                min-width: 100%;
-            }
+            body { padding: 1rem; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            .nav-item { padding: 0.4rem 1rem; font-size: 0.85rem; }
+            .theme-toggle { bottom: 1rem; right: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem; }
         }
 
+        /* АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ */
         .fade-up {
-            animation: fadeUp 0.6s ease-out;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -299,197 +354,114 @@
     <h1>🔐 Кибербезопасность</h1>
     <div class="sub">возрастная специфика цифровых рисков · защита для всех поколений</div>
 
-    <!-- Иконки-навигация -->
+    <!-- НАВИГАЦИЯ -->
     <div class="nav-icons">
-        <a class="nav-item" data-target="actuality"><span class="nav-icon">🌍</span> Актуальность</a>
-        <a class="nav-item" data-target="risks"><span class="nav-icon">⚠️</span> Риски</a>
-        <a class="nav-item" data-target="advice"><span class="nav-icon">🛡️</span> Советы</a>
-        <a class="nav-item" data-target="checklist"><span class="nav-icon">📝</span> Чек-лист</a>
-        <a class="nav-item" data-target="quiz"><span class="nav-icon">📋</span> Тест</a>
+        <a class="nav-item" data-target="actuality"><span>🌍</span> Актуальность</a>
+        <a class="nav-item" data-target="risks"><span>⚠️</span> Риски</a>
+        <a class="nav-item" data-target="advice"><span>🛡️</span> Советы</a>
+        <a class="nav-item" data-target="checklist"><span>📝</span> Чек-лист</a>
+        <a class="nav-item" data-target="quizBlock"><span>📋</span> Тест</a>
     </div>
 
-    <!-- БЛОК 0: АКТУАЛЬНОСТЬ -->
-    <div id="actuality" class="glass-card fade-up" style="padding: 2rem; margin-bottom: 2rem;">
-        <h2>🌍 Кибербезопасность сегодня: глобальный вызов</h2>
-        <p style="font-size: 1.05rem; margin-bottom: 1rem;">По данным Международного союза электросвязи, в 2025 году количество пользователей интернета превысило <strong>5,5 миллиардов человек</strong>. Россия входит в число стран с уровнем проникновения сети более <strong>80%</strong>. Мы работаем, учимся, совершаем покупки и храним личные данные в цифровом пространстве — оно стало нашим вторым домом.</p>
-        <p style="font-size: 1.05rem; margin-bottom: 1rem;">Однако киберпреступность растёт катастрофическими темпами. Ежегодный ущерб от кибератак в мире исчисляется <strong>триллионами долларов</strong>. По данным «Лаборатории Касперского», <strong>95% успешных атак связаны с человеческим фактором</strong>, а не с техническими уязвимостями. Мошенники атакуют не компьютеры — они атакуют людей, используя страх, доверие и незнание.</p>
-        <div class="stat-badge">
-            📊 <strong>Почему это важно?</strong> Каждое поколение уязвимо по-своему: подростки страдают от кибербуллинга и взломов аккаунтов (до 29% по опросу), взрослые теряют деньги из-за фишинга (46,9% получали подозрительные письма), пожилые получают звонки мошенников в 100% случаев. Знание правил кибергигиены — не роскошь, а необходимость.
-        </div>
-        <p style="margin-top: 1rem;">🔐 <strong>Кибергигиена</strong> — это набор простых ежедневных привычек: сложные пароли, двухфакторная аутентификация, критическое мышление при получении сообщений.</p>
+    <!-- КНОПКА СМЕНЫ ТЕМЫ -->
+    <button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
+
+    <!-- АКТУАЛЬНОСТЬ -->
+    <div id="actuality" class="glass-card fade-up" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+        <h2>🌍 Кибербезопасность сегодня</h2>
+        <p>По данным Международного союза электросвязи, в 2025 году количество пользователей интернета превысило <strong>5,5 миллиардов человек</strong>. Россия входит в число стран с уровнем проникновения сети более <strong>80%</strong>.</p>
+        <p>Ежегодный ущерб от кибератак в мире исчисляется <strong>триллионами долларов</strong>. <strong>95% успешных атак связаны с человеческим фактором</strong> — мошенники атакуют не компьютеры, а людей.</p>
+        <div class="stat-badge">📊 Каждое поколение уязвимо по-своему: подростки страдают от кибербуллинга (до 29%), взрослые теряют деньги из-за фишинга (46,9%), пожилые получают звонки мошенников в 100% случаев.</div>
+        <p style="margin-top: 1rem;">🔐 <strong>Кибергигиена</strong> — это простые ежедневные привычки: сложные пароли, двухфакторная аутентификация, критическое мышление.</p>
     </div>
 
-    <!-- БЛОК 1: РИСКИ -->
+    <!-- РИСКИ -->
     <div id="risks" class="fade-up">
         <h2>⚡ Цифровые угрозы: у каждого возраста свои</h2>
         <div class="grid-3">
-            <div class="card-gen">
-                <h3>👶 Подростки (Z / Альфа)</h3>
-                <ul class="risk-list">
-                    <li>Кибербуллинг — травля в соцсетях</li>
-                    <li>Груминг — опасные знакомства</li>
-                    <li>Взлом аккаунтов (до 29% по опросу)</li>
-                    <li>«Бесплатные» ловушки (29% случаев)</li>
-                    <li>Игровая зависимость</li>
-                    <li>Репутационные риски</li>
-                </ul>
-            </div>
-            <div class="card-gen">
-                <h3>👨‍💼 Взрослые (X / Миллениумы)</h3>
-                <ul class="risk-list">
-                    <li>Фишинг — поддельные письма (46,9%)</li>
-                    <li>Вишинг — звонки «из банка» (до 60%)</li>
-                    <li>Кража данных в публичных Wi-Fi</li>
-                    <li>Утечка рабочих аккаунтов</li>
-                    <li>Мошеннические сайты-клоны</li>
-                    <li>Потеря денег (18–30 лет)</li>
-                </ul>
-            </div>
-            <div class="card-gen">
-                <h3>👴 Старшее поколение (60+)</h3>
-                <ul class="risk-list">
-                    <li>Звонки «из банка» — 100% сталкивались</li>
-                    <li>Социальная инженерия на доверии</li>
-                    <li>Незнание двухфакторной защиты (100%)</li>
-                    <li>Подписки-ловушки</li>
-                    <li>Вредоносные приложения</li>
-                    <li>Фишинг в мессенджерах</li>
-                </ul>
-            </div>
+            <div class="card-gen"><h3>👶 Подростки</h3><ul class="risk-list"><li>Кибербуллинг — травля в соцсетях</li><li>Груминг — опасные знакомства</li><li>Взлом аккаунтов (29% по опросу)</li><li>«Бесплатные» ловушки</li><li>Игровая зависимость</li></ul></div>
+            <div class="card-gen"><h3>👨‍💼 Взрослые</h3><ul class="risk-list"><li>Фишинг (46,9% получали письма)</li><li>Вишинг — звонки «из банка» (до 60%)</li><li>Кража данных в публичных Wi-Fi</li><li>Утечка рабочих аккаунтов</li><li>Потеря денег</li></ul></div>
+            <div class="card-gen"><h3>👴 Пожилые (60+)</h3><ul class="risk-list"><li>Звонки мошенников — 100%</li><li>Социальная инженерия</li><li>Незнание двухфакторной защиты</li><li>Подписки-ловушки</li><li>Вредоносные приложения</li></ul></div>
         </div>
-        <div class="glass-card" style="padding: 1.2rem; margin-top: 0.5rem;">
-            <p>📊 <strong>По данным опроса (n=32):</strong> 87,5% сталкивались с мошенничеством. Звонки «из банка» — 59,4%, фишинг — 46,9%, взломы — 18,8% (особенно у подростков). 62,5% не понесли ущерба, но 25% испытали стресс.</p>
-        </div>
+        <div class="glass-card" style="padding: 1rem;"><p>📊 <strong>По данным опроса (n=32):</strong> 87,5% сталкивались с мошенничеством. Звонки «из банка» — 59,4%, фишинг — 46,9%, взломы — 18,8%.</p></div>
     </div>
 
-    <!-- БЛОК 2: СОВЕТЫ -->
-    <div id="advice" class="fade-up" style="margin-top: 2.5rem;">
-        <h2>🛡️ Кибергигиена: полный свод правил</h2>
-        
-        <div class="glass-card" style="padding: 1.5rem; margin-bottom: 2rem;">
-            <h3>🔐 Универсальные 5 золотых правил (для всех)</h3>
-            <ul class="advice-list">
-                <li><strong>Сложные пароли:</strong> минимум 12 символов, буквы разного регистра, цифры, спецсимволы. Используйте менеджер паролей.</li>
-                <li><strong>Двухфакторная аутентификация (2FA):</strong> подключайте везде, где есть возможность.</li>
-                <li><strong>Регулярные обновления:</strong> не игнорируйте обновления ОС и приложений — они закрывают уязвимости.</li>
-                <li><strong>Не кликай по ссылкам:</strong> никогда не переходите по ссылкам из подозрительных писем и сообщений.</li>
-                <li><strong>Правило «Перезвони сам»:</strong> если звонят из «банка» или «полиции» — положите трубку и перезвоните по официальному номеру.</li>
-            </ul>
+    <!-- СОВЕТЫ -->
+    <div id="advice" class="fade-up" style="margin-top: 2rem;">
+        <h2>🛡️ Кибергигиена: правила безопасности</h2>
+        <div class="glass-card" style="padding: 1.2rem; margin-bottom: 1.5rem;">
+            <h3>🔐 Универсальные 5 правил</h3>
+            <ul class="advice-list"><li><strong>Сложные пароли:</strong> 12+ символов, буквы, цифры, спецсимволы</li><li><strong>Двухфакторная аутентификация (2FA)</strong> — подключайте везде</li><li><strong>Регулярные обновления</strong> — закрывают уязвимости</li><li><strong>Не кликай по ссылкам</strong> из подозрительных писем</li><li><strong>Правило «Перезвони сам»</strong> — положи трубку и перезвони сам</li></ul>
         </div>
-
         <div class="grid-3">
-            <div class="card-gen">
-                <h3>📱 Для подростков</h3>
-                <ul class="advice-list">
-                    <li>Закрытый профиль: настройте приватность, не добавляйте незнакомцев</li>
-                    <li>Думай перед публикацией: фото и посты остаются в сети навсегда</li>
-                    <li>При кибербуллинге: сохраняй скриншоты, блокируй, расскажи взрослым</li>
-                    <li>Не ведись на «халяву» — бесплатные раздачи почти всегда ловушка</li>
-                    <li>Не общайся с незнакомцами в соцсетях</li>
-                </ul>
-            </div>
-            <div class="card-gen">
-                <h3>💼 Для взрослых</h3>
-                <ul class="advice-list">
-                    <li>Публичный Wi-Fi = опасность: используйте VPN или мобильный интернет</li>
-                    <li>Проверяйте адрес сайта: мошенники создают поддельные страницы</li>
-                    <li>Разделяйте рабочие и личные пароли</li>
-                    <li>При письме из «банка» не переходи по ссылке — зайди в приложение сам</li>
-                    <li>Регулярно делайте резервные копии важных данных</li>
-                </ul>
-            </div>
-            <div class="card-gen">
-                <h3>🧓 Для пожилых</h3>
-                <ul class="advice-list">
-                    <li>Правило «Перезвони сам» — главная защита от телефонных мошенников</li>
-                    <li>Не скачивайте программы без совета с близкими</li>
-                    <li>Установите определитель номера — он метит спам и мошенников</li>
-                    <li>Не сообщайте коды из СМС, даже если просят «для безопасности»</li>
-                    <li>Попросите внуков помочь настроить 2FA и антивирус</li>
-                </ul>
-            </div>
+            <div class="card-gen"><h3>📱 Для подростков</h3><ul class="advice-list"><li>Закрытый профиль, не добавляй незнакомцев</li><li>Думай перед публикацией</li><li>При буллинге: скриншоты, блокировка, расскажи взрослым</li><li>Не ведись на «халяву»</li></ul></div>
+            <div class="card-gen"><h3>💼 Для взрослых</h3><ul class="advice-list"><li>Не вводи данные банка в публичном Wi-Fi → VPN</li><li>Проверяй адрес сайта</li><li>Разделяй рабочие и личные пароли</li><li>Регулярно делай бэкапы</li></ul></div>
+            <div class="card-gen"><h3>🧓 Для пожилых</h3><ul class="advice-list"><li>Правило «Перезвони сам» — главная защита</li><li>Не скачивай программы без совета с близкими</li><li>Установи определитель номера</li><li>Не сообщай коды из СМС</li></ul></div>
         </div>
-        
-        <div class="double-grid" style="margin-top: 1.5rem;">
-            <div class="glass-card" style="padding: 1.5rem;">
-                <h3>📧 Как распознать фишинг</h3>
-                <ul class="advice-list">
-                    <li>Отправитель — странный адрес (support@bank—secure.ru)</li>
-                    <li>Обращение «Уважаемый клиент», а не по имени</li>
-                    <li>Орфографические ошибки, неестественный русский язык</li>
-                    <li>Угроза блокировки, срочность, требование немедленных действий</li>
-                    <li>Ссылка ведёт на адрес, отличающийся от официального</li>
-                </ul>
-            </div>
-            <div class="glass-card" style="padding: 1.5rem;">
-                <h3>📞 Как распознать звонок мошенника</h3>
-                <ul class="advice-list">
-                    <li>Звонок с неизвестного номера, часто с городского</li>
-                    <li>Называют по имени-отчеству (данные могли быть украдены)</li>
-                    <li>Сообщают о подозрительной операции, попытке взлома</li>
-                    <li>Просят назвать код из СМС, перевести деньги на «безопасный счёт»</li>
-                    <li>Используют страх и срочность</li>
-                </ul>
-            </div>
+        <div class="double-grid">
+            <div class="glass-card" style="padding: 1.2rem;"><h3>📧 Как распознать фишинг</h3><ul class="advice-list"><li>Странный адрес отправителя</li><li>Обращение «Уважаемый клиент»</li><li>Орфографические ошибки</li><li>Угроза блокировки, срочность</li><li>Ссылка на поддельный сайт</li></ul></div>
+            <div class="glass-card" style="padding: 1.2rem;"><h3>📞 Как распознать звонок мошенника</h3><ul class="advice-list"><li>Неизвестный номер</li><li>Называют по имени-отчеству</li><li>Говорят о подозрительной операции</li><li>Просят код из СМС или перевод</li><li>Используют страх и срочность</li></ul></div>
         </div>
     </div>
 
-    <!-- БЛОК 3: ЧЕК-ЛИСТ -->
-    <div id="checklist" class="fade-up glass-card" style="padding: 2rem; margin: 2rem 0;">
+    <!-- ЧЕК-ЛИСТ -->
+    <div id="checklist" class="fade-up glass-card" style="padding: 1.5rem; margin: 1.5rem 0;">
         <h2>📝 Ежедневный чек-лист безопасности</h2>
         <div class="double-grid">
-            <div>
-                <h3>✅ Что делать регулярно:</h3>
-                <ul class="checklist-list">
-                    <li>Проверить, включена ли 2FA в банке, почте, соцсетях</li>
-                    <li>Обновить приложения и операционную систему</li>
-                    <li>Сделать резервную копию важных данных</li>
-                    <li>Проверить, нет ли подозрительных входов в аккаунты</li>
-                    <li>Использовать разные пароли для разных сервисов</li>
-                </ul>
-            </div>
-            <div>
-                <h3>✅ Чего НИКОГДА не делать:</h3>
-                <ul class="checklist-list">
-                    <li>Не переходить по ссылкам из подозрительных писем и SMS</li>
-                    <li>Не сообщать коды из СМС, пароли и данные карт по телефону</li>
-                    <li>Не вводить данные банка в общественных Wi-Fi сетях</li>
-                    <li>Не хранить пароли в текстовых файлах на рабочем столе</li>
-                    <li>Не скачивать программы из непроверенных источников</li>
-                </ul>
-            </div>
+            <div><h3>✅ Что делать регулярно:</h3><ul class="checklist-list"><li>Проверить 2FA в банке, почте, соцсетях</li><li>Обновить приложения и ОС</li><li>Сделать резервную копию</li><li>Проверить подозрительные входы</li><li>Использовать разные пароли</li></ul></div>
+            <div><h3>✅ Чего НИКОГДА не делать:</h3><ul class="checklist-list"><li>Не переходить по ссылкам из подозрительных писем</li><li>Не сообщать коды из СМС по телефону</li><li>Не вводить данные банка в публичном Wi-Fi</li><li>Не хранить пароли в текстовых файлах</li><li>Не скачивать программы из непроверенных источников</li></ul></div>
         </div>
-        <div class="stat-badge" style="margin-top: 1rem;">
-            💡 <strong>Помните:</strong> Мошенники играют на эмоциях — страхе, жадности, желании помочь. Всегда делайте паузу и проверяйте информацию через официальные каналы.
+        <div class="stat-badge">💡 Мошенники играют на эмоциях — страхе, жадности, желании помочь. Всегда делайте паузу и проверяйте информацию!</div>
+    </div>
+
+    <!-- ТЕСТ -->
+    <div id="quizBlock" class="fade-up quiz-section">
+        <div class="quiz-header">
+            <button class="quiz-toggle-btn" id="quizToggleBtn">📋 Открыть тест по кибербезопасности ▼</button>
+        </div>
+        <div class="quiz-container" id="quizContainer">
+            <div class="test-section glass-card">
+                <h2>🧠 Проверь себя: тест по кибергигиене (10 вопросов)</h2>
+                <div class="quiz-progress" id="quizProgress">📊 Выбрано вопросов: 0 из 10</div>
+                <div id="quizForm">
+                    <div class="quiz-question"><p>1️⃣ Вы получили письмо от «банка»: «подозрительный вход, срочно перейдите по ссылке». Ваши действия?</p><label><input type="radio" name="q1" value="0"> Перейду и введу данные</label><label><input type="radio" name="q1" value="1"> Сам зайду в приложение банка</label><label><input type="radio" name="q1" value="0"> Перейду, но проверю адрес</label></div>
+                    <div class="quiz-question"><p>2️⃣ Друг в соцсети просит срочно перевести деньги, пишет с ошибками. Что делать?</p><label><input type="radio" name="q2" value="0"> Переведу сразу</label><label><input type="radio" name="q2" value="1"> Позвоню другу, чтобы уточнить</label><label><input type="radio" name="q2" value="1"> Сообщу в поддержку о взломе</label></div>
+                    <div class="quiz-question"><p>3️⃣ Какой подход к паролям самый безопасный?</p><label><input type="radio" name="q3" value="0"> Один пароль для всех сайтов</label><label><input type="radio" name="q3" value="0"> Разные простые пароли</label><label><input type="radio" name="q3" value="1"> Уникальные сложные пароли + менеджер</label></div>
+                    <div class="quiz-question"><p>4️⃣ Двухфакторная аутентификация — это:</p><label><input type="radio" name="q4" value="1"> Дополнительный код из SMS/приложения</label><label><input type="radio" name="q4" value="0"> Второй пароль</label><label><input type="radio" name="q4" value="0"> Антивирус</label></div>
+                    <div class="quiz-question"><p>5️⃣ Пожилому родственнику звонят «из полиции» и просят перевести деньги. Как помочь?</p><label><input type="radio" name="q5" value="0"> Посоветовать сделать перевод</label><label><input type="radio" name="q5" value="1"> Объяснить правило «Перезвони сам»</label><label><input type="radio" name="q5" value="0"> Перевести деньги, потом разбираться</label></div>
+                    <div class="quiz-question"><p>6️⃣ Что такое фишинг?</p><label><input type="radio" name="q6" value="0"> Вирус</label><label><input type="radio" name="q6" value="1"> Выманивание данных через поддельные письма</label><label><input type="radio" name="q6" value="0"> Взлом Wi-Fi</label></div>
+                    <div class="quiz-question"><p>7️⃣ Можно ли пользоваться общественным Wi-Fi для входа в онлайн-банк?</p><label><input type="radio" name="q7" value="0"> Да</label><label><input type="radio" name="q7" value="1"> Нет, лучше VPN или мобильный интернет</label><label><input type="radio" name="q7" value="0"> Да, если есть замок HTTPS</label></div>
+                    <div class="quiz-question"><p>8️⃣ Что делать, если аккаунт взломали?</p><label><input type="radio" name="q8" value="1"> Восстановить доступ, сменить пароль, включить 2FA</label><label><input type="radio" name="q8" value="0"> Создать новый аккаунт</label><label><input type="radio" name="q8" value="0"> Ничего</label></div>
+                    <div class="quiz-question"><p>9️⃣ Какое обновление программ безопаснее?</p><label><input type="radio" name="q9" value="0"> Игнорировать</label><label><input type="radio" name="q9" value="1"> Устанавливать официальные обновления сразу</label><label><input type="radio" name="q9" value="0"> Скачивать из неизвестных источников</label></div>
+                    <div class="quiz-question"><p>🔟 Что такое социальная инженерия?</p><label><input type="radio" name="q10" value="1"> Психологическое манипулирование людьми</label><label><input type="radio" name="q10" value="0"> Хакерский взлом серверов</label><label><input type="radio" name="q10" value="0"> Вирус-шифровальщик</label></div>
+                </div>
+                <button class="btn-check" id="checkQuiz">✅ Проверить ответы</button>
+                <div id="quizResult" class="result"></div>
+            </div>
         </div>
     </div>
 
-    <!-- БЛОК 4: ТЕСТ -->
-    <div id="quiz" class="test-section glass-card fade-up">
-        <h2>🧠 Проверь себя: тест по кибергигиене (10 вопросов)</h2>
-        <form id="quizForm">
-            <div class="quiz-question"><p>1️⃣ Вы получили письмо от «банка»: «подозрительный вход, срочно перейдите по ссылке». Ваши действия?</p><label><input type="radio" name="q1" value="0"> Перейду и введу данные, банку надо верить.</label><label><input type="radio" name="q1" value="1"> Сам зайду в приложение банка / позвоню на горячую линию.</label><label><input type="radio" name="q1" value="0"> Перейду, но быстро проверю адрес — риск небольшой.</label></div>
-            <div class="quiz-question"><p>2️⃣ Друг в соцсети просит срочно перевести деньги, пишет с ошибками и непривычно. Что делать?</p><label><input type="radio" name="q2" value="0"> Переведу, раз друг просит.</label><label><input type="radio" name="q2" value="1"> Позвоню ему по телефону / другому мессенджеру, чтобы уточнить.</label><label><input type="radio" name="q2" value="1"> Сообщу в поддержку соцсети о возможном взломе.</label></div>
-            <div class="quiz-question"><p>3️⃣ Какой подход к паролям самый безопасный?</p><label><input type="radio" name="q3" value="0"> Один простой пароль для всех сайтов.</label><label><input type="radio" name="q3" value="0"> Разные простые пароли (типа qwerty123).</label><label><input type="radio" name="q3" value="1"> Уникальные сложные пароли для каждого сервиса + менеджер паролей.</label></div>
-            <div class="quiz-question"><p>4️⃣ Двухфакторная аутентификация (2FA) — это:</p><label><input type="radio" name="q4" value="1"> Дополнительный код из SMS / приложения при входе.</label><label><input type="radio" name="q4" value="0"> Просто второй пароль, который можно хранить рядом.</label><label><input type="radio" name="q4" value="0"> Антивирусная программа.</label></div>
-            <div class="quiz-question"><p>5️⃣ Пожилому родственнику звонят «из полиции» и просят перевести деньги «для помощи внуку». Как помочь?</p><label><input type="radio" name="q5" value="0"> Посоветовать сделать перевод.</label><label><input type="radio" name="q5" value="1"> Объяснить правило «Перезвони сам» и положить трубку, позвонить внуку.</label><label><input type="radio" name="q5" value="0"> Перевести деньги, а потом разбираться.</label></div>
-            <div class="quiz-question"><p>6️⃣ Что такое фишинг?</p><label><input type="radio" name="q6" value="0"> Вирус, который удаляет файлы.</label><label><input type="radio" name="q6" value="1"> Выманивание личных данных через поддельные письма/сайты.</label><label><input type="radio" name="q6" value="0"> Взлом Wi-Fi сети.</label></div>
-            <div class="quiz-question"><p>7️⃣ Можно ли пользоваться общественным Wi-Fi (кафе, аэропорт) для входа в онлайн-банк?</p><label><input type="radio" name="q7" value="0"> Да, это безопасно.</label><label><input type="radio" name="q7" value="1"> Нет, лучше использовать мобильный интернет или VPN.</label><label><input type="radio" name="q7" value="0"> Да, если сайт банка с замком HTTPS.</label></div>
-            <div class="quiz-question"><p>8️⃣ Что делать, если аккаунт в соцсети взломали?</p><label><input type="radio" name="q8" value="1"> Срочно восстановить доступ через поддержку, сменить пароль, включить 2FA, предупредить друзей.</label><label><input type="radio" name="q8" value="0"> Создать новый аккаунт и забыть о старом.</label><label><input type="radio" name="q8" value="0"> Ничего, пусть взломщик сидит.</label></div>
-            <div class="quiz-question"><p>9️⃣ Какое обновление программ безопаснее всего?</p><label><input type="radio" name="q9" value="0"> Игнорировать обновления, чтобы не тормозило устройство.</label><label><input type="radio" name="q9" value="1"> Устанавливать официальные обновления сразу, они закрывают уязвимости.</label><label><input type="radio" name="q9" value="0"> Скачивать обновления из неизвестных источников.</label></div>
-            <div class="quiz-question"><p>🔟 Что такое «социальная инженерия»?</p><label><input type="radio" name="q10" value="1"> Психологическое манипулирование людьми, чтобы выведать секреты или заставить совершить действие.</label><label><input type="radio" name="q10" value="0"> Сложный хакерский взлом серверов.</label><label><input type="radio" name="q10" value="0"> Вирус, который шифрует файлы.</label></div>
-            <button type="button" id="checkQuiz">Проверить ответы ✅</button>
-        </form>
-        <div id="quizResult" class="result"></div>
+    <!-- ПОДПИСЬ ПРОЕКТА -->
+    <div class="project-footer fade-up">
+        Сайт создан в рамках исследовательского проекта ученика 10 класса МБОУ СОШ №99 Саввина Сергея. В основе — результаты социологического опроса (n=32) и анализ теоретических подходов к кибербезопасности в разрезе поколений.
     </div>
-    <footer>
-        📌 Проект «Кибербезопасность в разрезе поколений» — данные опроса 2026, рекомендации на основе возрастных рисков.<br>
-        Будьте бдительны: безопасность начинается с простых привычек.
-    </footer>
 </div>
 
 <script>
-    // Плавная прокрутка
+    // ========== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ==========
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+        themeToggle.innerHTML = '☀️ Светлая тема';
+    }
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        themeToggle.innerHTML = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+    });
+
+    // ========== ПЛАВНАЯ ПРОКРУТКА ==========
     document.querySelectorAll('.nav-item').forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
@@ -501,42 +473,62 @@
         });
     });
 
-    // Тест
-    const btn = document.getElementById('checkQuiz');
-    const resultDiv = document.getElementById('quizResult');
-
-    btn.addEventListener('click', () => {
-        let score = 0;
-        const answers = [
-            document.querySelector('input[name="q1"]:checked'),
-            document.querySelector('input[name="q2"]:checked'),
-            document.querySelector('input[name="q3"]:checked'),
-            document.querySelector('input[name="q4"]:checked'),
-            document.querySelector('input[name="q5"]:checked'),
-            document.querySelector('input[name="q6"]:checked'),
-            document.querySelector('input[name="q7"]:checked'),
-            document.querySelector('input[name="q8"]:checked'),
-            document.querySelector('input[name="q9"]:checked'),
-            document.querySelector('input[name="q10"]:checked')
-        ];
-
-        answers.forEach((ans) => {
-            if (ans && ans.value === '1') score++;
+    // ========== АНИМАЦИЯ ПРИ СКРОЛЛЕ ==========
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
         });
+    }, { threshold: 0.1 });
+    fadeElements.forEach(el => observer.observe(el));
 
-        let message = '';
-        if (score === 10) message = '🌟 Идеально! Вы эксперт по кибербезопасности. Делитесь знаниями с близкими!';
-        else if (score >= 8) message = '👍 Отлично! Вы хорошо разбираетесь, но повторите правила ещё раз — будет идеально.';
-        else if (score >= 6) message = '⚠️ Хорошо, но есть пробелы. Перечитайте раздел «Советы» — это убережёт от мошенников.';
-        else message = '🔴 К сожалению, вы в зоне риска. Изучите правила паролей, 2FA и реакции на фишинг — это спасёт ваши данные и деньги.';
-
-        const allAnswered = answers.every(a => a !== null);
-        if (!allAnswered) {
-            resultDiv.innerHTML = '❓ Ответьте на все 10 вопросов, чтобы узнать свой уровень киберграмотности.';
+    // ========== РАСКРЫВАЮЩИЙСЯ ТЕСТ ==========
+    const quizToggleBtn = document.getElementById('quizToggleBtn');
+    const quizContainer = document.getElementById('quizContainer');
+    let isOpen = false;
+    quizToggleBtn.addEventListener('click', () => {
+        isOpen = !isOpen;
+        if (isOpen) {
+            quizContainer.classList.add('open');
+            quizToggleBtn.innerHTML = '📋 Закрыть тест ▲';
         } else {
-            resultDiv.innerHTML = `🎯 Правильных ответов: ${score} из 10.<br>${message}`;
+            quizContainer.classList.remove('open');
+            quizToggleBtn.innerHTML = '📋 Открыть тест по кибербезопасности ▼';
         }
     });
+
+    // ========== ПОДСЧЁТ ВЫБРАННЫХ ВОПРОСОВ ==========
+    function updateProgress() {
+        let answered = 0;
+        for (let i = 1; i <= 10; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selected) answered++;
+        }
+        document.getElementById('quizProgress').innerHTML = `📊 Выбрано вопросов: ${answered} из 10`;
+    }
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', updateProgress);
+    });
+
+    // ========== ПРОВЕРКА ТЕСТА ==========
+    document.getElementById('checkQuiz').addEventListener('click', () => {
+        let score = 0;
+        for (let i = 1; i <= 10; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (selected && selected.value === '1') score++;
+        }
+        const resultDiv = document.getElementById('quizResult');
+        let message = '';
+        if (score === 10) message = '🌟 Идеально! Вы эксперт по кибербезопасности!';
+        else if (score >= 8) message = '👍 Отлично! Вы хорошо разбираетесь, но повторите правила.';
+        else if (score >= 6) message = '⚠️ Хорошо, но есть пробелы. Перечитайте раздел «Советы».';
+        else message = '🔴 Вы в зоне риска. Изучите правила кибергигиены!';
+        resultDiv.innerHTML = `🎯 Правильных ответов: ${score} из 10.<br>${message}`;
+    });
+
+    updateProgress();
 </script>
 </body>
 </html>
